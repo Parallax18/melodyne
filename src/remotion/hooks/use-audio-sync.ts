@@ -13,13 +13,9 @@ export function useAudioSync(lyrics: LyricLine[]): AudioSyncResult {
   const { fps } = useVideoConfig()
   const currentTime = frame / fps
 
-  let activeIndex = -1
-  for (let i = lyrics.length - 1; i >= 0; i--) {
-    if (lyrics[i]!.startTime <= currentTime) {
-      activeIndex = i
-      break
-    }
-  }
+  const activeIndex = lyrics.findIndex(
+    (line) => currentTime >= line.startTime && currentTime < line.endTime,
+  )
 
   const activeLine = activeIndex >= 0 ? (lyrics[activeIndex] ?? null) : null
 

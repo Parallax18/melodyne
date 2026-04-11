@@ -9,11 +9,31 @@ export type TemplateId =
 
 export type VideoResolution = "1080x1920" | "1080x1080" | "1920x1080"
 
+export interface WordTimestamp {
+  word: string
+  start: number
+  end: number
+}
+
 export interface LyricLine {
   id: string
   text: string
   startTime: number
   endTime: number
+  words?: WordTimestamp[] // populated when transcribed via API, optional for manual entry
+}
+
+export interface TranscriptionSegment {
+  text: string
+  start: number
+  end: number
+  words: WordTimestamp[]
+}
+
+export interface TranscriptionResult {
+  segments: TranscriptionSegment[]
+  language: string
+  duration: number
 }
 
 export interface UnsplashPhoto {

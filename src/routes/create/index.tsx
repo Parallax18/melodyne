@@ -32,6 +32,7 @@ export default function CreatePage() {
   })()
 
   const isStyleStep = currentStep === 2
+  const isLyricsStep = currentStep === 1
 
   return (
     <div className="flex h-svh overflow-hidden bg-background">
@@ -61,6 +62,18 @@ export default function CreatePage() {
                   <StylePreview />
                 </div>
               </motion.div>
+            ) : isLyricsStep ? (
+              /* Step 2 — full-width lyrics timeline */
+              <motion.div
+                key="lyrics-step"
+                className="h-full overflow-hidden"
+                initial={{ opacity: 0, x: 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -24 }}
+                transition={{ type: "spring", stiffness: 300, damping: 30 }}
+              >
+                <LyricsEditor />
+              </motion.div>
             ) : (
               /* All other steps — centered single column */
               <motion.div
@@ -78,7 +91,6 @@ export default function CreatePage() {
                       {audioUrl && <WaveformTrimmer />}
                     </div>
                   )}
-                  {currentStep === 1 && <LyricsEditor />}
                   {currentStep === 3 && <ResolutionPicker />}
                 </div>
               </motion.div>

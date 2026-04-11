@@ -71,7 +71,6 @@ export function TemplateCard({
         <span className="font-heading text-base opacity-80">
           {PREVIEW_TEXT[id]}
         </span>
-        {/*{id === "stickman-melancholy" && <StickmanPreview />}*/}
       </div>
 
       {/* Info */}
